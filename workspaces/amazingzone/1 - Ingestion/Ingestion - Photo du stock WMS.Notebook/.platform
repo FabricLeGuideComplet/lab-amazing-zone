@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Ingestion - Photo du stock WMS",
+    "description": "Photo quotidienne du stock WMS dans le Bronze (wms.inventory_jour)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "284aa8d6-194f-4fa4-8277-b32c9ccf4faf"
+  }
+}

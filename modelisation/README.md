@@ -6,7 +6,7 @@ documentée et déployable à part (schéma `silver_mlv`).
 
 | Couche | Élément | Contenu |
 |---|---|---|
-| Bronze | `AmazingZoneLK`, un schéma par système source : `ecommerce` (raccourcis vers la base mirrorée `amazingdb` de l'espace « AmazingZone - Mirroring »), `wms` (Copy Job), `wms_mdp` (Metadata Driven Pipeline), `meteo` (`weather_forecast`, `weather_forecast_issued`), `referentiels` (`geographie`, `taux_change`) | Données telles qu'ingérées (chapitre 4) |
+| Bronze | `AmazingZoneLK`, un schéma par système source : `ecommerce` (raccourcis vers la base mirrorée `amazingdb` de l'espace « AmazingZone - Mirroring »), `wms` (Copy Job, plus `inventory_jour`, copie datée du stock prise chaque matin par le notebook « Ingestion - Photo du stock WMS »), `wms_mdp` (Metadata Driven Pipeline), `meteo` (`weather_forecast`, `weather_forecast_issued`), `referentiels` (`geographie`, `taux_change`) | Données telles qu'ingérées (chapitre 4) |
 | Silver | `AmazingZoneWH` schéma `silver`, construit par le job dbt « Silver et Gold - Nettoyage et modèle en étoile » | `client`, `produit`, `commande_ligne`, `commande_logistique`, `stock`, `entrepot`, `meteo_jour`, `taux_change` (QUALIFY), seed `coordonnees_entrepots` |
 | Gold | `AmazingZoneWH` schémas `gold` et `snapshots` (même job dbt) | Modèle en étoile : `DimDate`, `DimClient` (SCD 1), `DimProduit` (SCD 2 par le snapshot `snapshot_produit`, table `snapshots.produit`), `DimEntrepot`, `DimTransporteur`, `FaitVente`, `FaitExpedition`, `FaitStockJour` (photo quotidienne, incrémental), `FaitMeteoJour` |
 | ML | `AmazingZoneWH` schéma `ml` (même job dbt) | `charge_entrepot_jour` : table de caractéristiques pour prévoir la charge des entrepôts (prévision météo émise la veille, historique arrêté à J-2) |

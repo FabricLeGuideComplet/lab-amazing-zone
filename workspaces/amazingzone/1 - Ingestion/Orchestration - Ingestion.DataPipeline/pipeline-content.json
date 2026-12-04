@@ -146,6 +146,23 @@
           },
           "ifTrueActivities": [
             {
+              "name": "Photo du stock",
+              "description": "Notebook « Ingestion - Photo du stock WMS » : copie datée du stock courant dans le Bronze (wms.inventory_jour), indépendante de la transformation",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:30:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 300,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "284aa8d6-194f-4fa4-8277-b32c9ccf4faf",
+                "workspaceId": "00000000-0000-0000-0000-000000000000"
+              }
+            },
+            {
               "type": "InvokePipeline",
               "typeProperties": {
                 "parameters": {},
@@ -172,7 +189,7 @@
           "ifFalseActivities": []
         },
         "name": "Transformation le matin",
-        "description": "À 6 h (ou avec forcer_tout), une fois les trois ingestions réussies, lance la transformation et attend sa fin",
+        "description": "À 6 h (ou avec forcer_tout), une fois les trois ingestions réussies, prend la photo du stock et lance la transformation (en parallèle), puis attend leur fin",
         "dependsOn": [
           {
             "activity": "Ingestion WMS",
