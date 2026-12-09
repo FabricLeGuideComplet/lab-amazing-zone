@@ -53,7 +53,7 @@ C'est la seule source du projet ; développer en local sur un clone de ce dossie
 | Base mirrorée `amazingdb` (espace AmazingZone - Mirroring) | identité de l'espace de travail AmazingZone - Mirroring, utilisateur `[AmazingZone - Mirroring]` dans amazingdb (créé `WITH SID`, le serveur n'ayant pas le rôle Directory Readers), droits SELECT, ALTER ANY EXTERNAL MIRROR, VIEW DATABASE PERFORMANCE STATE, VIEW DATABASE SECURITY STATE | « SQL - NopCommerce (identité AmazingZone - Mirroring) » |
 | Eventstream « Flux - Journaux du site » | stratégie d'accès partagé `fabric-listen` (Listen) de l'Event Hub weblogs, groupe de consommateurs `fabric` | « Event Hub - Journaux du site (fabric-listen) » |
 | Pipelines, job dbt, modèle sémantique, Copy Job | principal de service SP-Fabric-AmazingZone | « Pipeline - SP AmazingZone », « dbt job - SP AmazingZone », « Modèle sémantique - SP AmazingZone », « Copy job - SP AmazingZone » |
-| Lien Fabric Dataverse | identité de l'espace AmazingZone - Dev - Marie (choix discuté au chapitre 4) | « Dataverse - CustomerService » |
+| Lien Fabric Dataverse (espace AmazingZone - Mirroring depuis le 08/12/2026) | principal de service SP-Fabric-AmazingZone, utilisateur d'application Dataverse avec le rôle Administrateur système (choix discuté au chapitre 4) | « Dataverse - CustomerService » |
 
 Les deux espaces sont rattachés au domaine « Commerce » (administré par le groupe dp-equipedata).
 

@@ -51,8 +51,9 @@ TYPES = ["Lakehouse", "Warehouse", "Eventhouse", "KQLDatabase", "Notebook", "Cop
          "DataPipeline", "DataBuildToolJob", "SemanticModel", "Report", "Eventstream", "KQLQueryset",
          "KQLDashboard", "Reflex", "GraphQLApi", "UserDataFunction"]
 
-# Jamais déployés : éléments que Fabric crée lui-même dans l'espace de développement (lien Dataverse, préparation
-# des Dataflows), s'ils ont été validés dans le dépôt, et éléments archivés du dossier « 9 - Archives ».
+# Jamais déployés : éléments que Fabric crée lui-même (Lakehouse du lien Dataverse, désormais dans l'espace
+# AmazingZone - Mirroring, préparation des Dataflows), s'ils ont été validés dans le dépôt, et éléments archivés du
+# dossier « 9 - Archives ».
 EXCLUS_PARTOUT = [r"dataverse_.*", r"Staging(Lakehouse|Warehouse)ForDataflows_.*",
                   r"Ingestion - NopCommerce \(remplacée par le mirroring\)", r"Ingestion - WMS par métadonnées",
                   r"Optimisation - Table sensors", r"Test_RTDashboard", r"Analyse des journaux du site",

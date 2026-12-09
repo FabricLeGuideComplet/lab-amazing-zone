@@ -12,15 +12,15 @@ base mirrorée doivent exister avant le déploiement, car les éléments y font 
 | Capacité F2 ou plus | Ressource Azure `Microsoft.Fabric/capacities`, dans la région du lab (France Central). La F2 suffit pour les volumes du lab, au prix de temps d'exécution plus longs quand le job dbt et un notebook Spark tournent en même temps. Suspendez-la en dehors des séances (guide 9). |
 
 Dans le lab de l'auteur, l'espace de développement est sur une capacité d'évaluation et l'espace du mirroring sur
-une F2. La capacité de l'espace qui reçoit le lien Dataverse doit être dans la même zone géographique que
-l'environnement Dataverse (guide 6).
+une F2. La capacité de l'espace du mirroring, qui reçoit aussi le lien Dataverse, doit être dans la même zone
+géographique que l'environnement Dataverse (guide 6).
 
 ## 7.2 Espaces de travail
 
 | Espace | Rôle | Git |
 |---|---|---|
 | `AmazingZone - Dev - <prénom>` | Espace de développement de la plateforme : tous les éléments du dépôt | Oui, dossier `workspaces/amazingzone` |
-| `AmazingZone - Mirroring` | Base mirrorée `amazingdb`, isolée pour que ses droits et sa consommation se lisent à part (chapitre 4) | Non |
+| `AmazingZone - Mirroring` | Base mirrorée `amazingdb` et lien Fabric Dataverse (guide 6), isolés dans un espace stable pour que leurs droits et leur consommation se lisent à part (chapitre 4) | Non |
 
 Pour chacun des deux espaces :
 
@@ -28,7 +28,8 @@ Pour chacun des deux espaces :
 2. **Gérer l'accès** : ajoutez `dp-equipedata` avec le rôle Membre, et `SP-Fabric-AmazingZone` avec le rôle
    Membre ou Administrateur (le déploiement par fabric-cicd l'exige).
 3. Paramètres de l'espace > **Identité de l'espace de travail** > + Identité de l'espace de travail. Notez son ID
-   d'application : il sert au mirroring (espace Mirroring) et au lien Dataverse (espace Dev).
+   d'application : il sert au mirroring (espace Mirroring). Le lien Dataverse passe, lui, par le principal de
+   service (guide 6).
 
 Pour l'espace de développement seulement :
 
